@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Students\Schemas;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -53,26 +54,15 @@ class StudentForm
                         TextInput::make('address')
                             ->placeholder('Prenxe Hela Fatin')
                             ->label('Hela Fatin'),
+
+                        TextInput::make('education')
+                            ->placeholder('Prenxe Nivel Edukasaun')
+                            ->label('Nivel Edukasaun'),
                 ])
                 ->columns(2)
                 ->columnSpanFull(),
 
-
-                Select::make('programs')
-                    ->label('Programa')
-                    ->relationship('programs', 'name')
-                    ->multiple()
-                    ->searchable()
-                    ->preload()
-                    ->required(),
-
-                    
-                TextInput::make('education')
-                    ->placeholder('Prenxe Nivel Edukasaun')
-                    ->label('Nivel Edukasaun'),
-
-                DatePicker::make('enrollment_date')
-                    ->label('Data Matricula'),
+                Toggle::make('is_active')->label('Observasaun'),
             ]);
     }
 }

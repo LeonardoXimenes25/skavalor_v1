@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('phone_number')->nullable();
             $table->string('education')->nullable();
             $table->date('enrollment_date')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

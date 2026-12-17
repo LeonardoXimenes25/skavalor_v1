@@ -21,6 +21,11 @@ class Program extends Model
         return $this->hasMany(Certificate::class);
     }
 
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
     public function getColorAttribute(): string
     {
         return match ($this->id) {

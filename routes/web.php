@@ -7,8 +7,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/aprende-sql', function () {
-    return view('aprendeSql');
-});
-
-Route::get('/students', [StudentController::class, 'index']);
+Route::get('/aprende-sql', [StudentController::class, 'index']);

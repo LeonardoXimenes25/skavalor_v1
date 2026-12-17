@@ -13,25 +13,25 @@ class StudentStat extends StatsOverviewWidget
     {
         return [
             // Stat::make('Total Estudante Komputador',
-            //         Student::whereHas('program', function ($query) {
+            //         Student::whereHas('programs', function ($query) {
             //             $query->where('id', '1');
             //         })->count()
             //     )->url(StudentResource::getUrl('index')),
 
             // Stat::make('Total Estudante English',
-            //         Student::whereHas('program', function ($query) {
+            //         Student::whereHas('programs', function ($query) {
             //             $query->where('id', '2');
             //         })->count()
             //     )->url(StudentResource::getUrl('index')),
 
             // Stat::make('Total Estudante Korea',
-            //         Student::whereHas('program', function ($query) {
+            //         Student::whereHas('programs', function ($query) {
             //             $query->where('id', '3');
             //         })->count()
             //     ),
 
             // Stat::make('Total Estudante Ekivalensia',
-            //         Student::whereHas('program', function ($query) {
+            //         Student::whereHas('programs', function ($query) {
             //             $query->where('id', '4');
             //         })->count()
             //     ),

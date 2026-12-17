@@ -8,6 +8,8 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -38,15 +40,6 @@ class StudentsTable
                     ->sortable()
                     ->searchable(),
 
-                TextColumn::make('programs.name')
-                    ->label('Programa')
-                    ->badge()
-                    ->color(fn ($state, $record) =>
-                        $record->programs->firstWhere('name', $state)?->color ?? 'gray'
-                    )
-                    ->sortable()
-                    ->searchable(),
-
                 TextColumn::make('address')
                     ->label('Hela Fatin')
                     ->sortable()
@@ -59,9 +52,11 @@ class StudentsTable
                     ->searchable()
                     ->default('dadus mamuk'),
 
-                TextColumn::make('enrollment_date')
-                    ->label('Data Rejistu')
-                    ->date('d-m-Y')
+                IconColumn::make('is_active')
+                    ->label('Observasaun')
+                    ->boolean()
+                        ->trueIcon(Heroicon::OutlinedCheckBadge)
+                        ->falseIcon(Heroicon::OutlinedXMark)
                     ->sortable()
                     ->searchable(),
 
