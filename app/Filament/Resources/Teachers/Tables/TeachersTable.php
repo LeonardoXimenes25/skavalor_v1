@@ -16,6 +16,7 @@ class TeachersTable
         return $table
             ->columns([
                 TextColumn::make('teacher_id')->label('ID Formador')->sortable()->searchable(),
+                TextColumn::make('program_id')->label('ID Programa')->sortable()->searchable(),
                 TextColumn::make('name')->label('Naran')->sortable()->searchable(),
                 TextColumn::make('gender')->label('Sexu')->sortable(),
                 TextColumn::make('enrollement_date')->label('Data Rejistu')->sortable()->date('d-m-Y'),
@@ -27,7 +28,7 @@ class TeachersTable
             ])
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make()
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

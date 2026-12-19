@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('teachers', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('program_id')->constrained('programs')->onCascade('delete');
             $table->string('teacher_id')->unique();
             $table->string('name');
             $table->enum('gender', ['male', 'female'])->default('male');

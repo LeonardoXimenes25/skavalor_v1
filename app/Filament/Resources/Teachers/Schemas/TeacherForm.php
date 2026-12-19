@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Teachers\Schemas;
 
+use App\Models\Program;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -15,6 +16,9 @@ class TeacherForm
         return $schema
             ->components([
                 TextInput::make('teacher_id')->label('ID Formador'),
+                Select::make('program_id')
+                    ->options(Program::query()->pluck('name', 'id')),
+
                 TextInput::make('name')->label('Naran'),
                 Select::make('gender')
                 ->label('Sexu')
